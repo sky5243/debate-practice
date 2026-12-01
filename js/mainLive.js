@@ -810,7 +810,7 @@ async function handleSubmitAnswer() {
             }
 
         } else {
-            if (currentQ.answers && Array.isArray(currentQ.answers[0]) && typeof currentQ.answers[0] !== 'object') {
+            if (currentQ.answers && Array.isArray(currentQ.answers[0])) {
                 if (subQIndex === 0) {
                     let matched = false;
                     for (let i = 0; i < currentQ.answers.length; i++) {

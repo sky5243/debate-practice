@@ -216,8 +216,12 @@ export class AnswerEvaluator {
      * 第一階段：傳統字串/規則比對 (包含多立宗無序比對、留空/無法安立支援等)
      */
     static checkAnswer(userAns, stdAns) {
-        let rawVal = (userAns || "").trim().toLowerCase();
-        let rawStd = (stdAns || "").trim().toLowerCase();
+        if (Array.isArray(stdAns)) {
+            return stdAns.some(ans => this.checkAnswer(userAns, ans));
+        }
+        const safeStd = String(stdAns ?? "").trim();
+        let rawVal = String(userAns ?? "").trim().toLowerCase();
+        let rawStd = safeStd.toLowerCase();
 
         rawVal = this.convertToTraditional(rawVal);
         rawStd = this.convertToTraditional(rawStd);
