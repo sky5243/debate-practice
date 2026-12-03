@@ -1,5 +1,5 @@
 // 後端網址設定：在 localhost / 127.0.0.1 開啟網頁時自動連本機後端，其餘（如 GitHub Pages）一律連 Render
-const RENDER_HOST = 'debate-practice-8h3m.onrender.com';
+const RENDER_HOST = 'debate-practice-us.onrender.com';
 const LOCAL_HOST = 'localhost:3000';
 
 function isLocalPage() {
